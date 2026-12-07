@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://calmtechnology-ch.github.io/ESP32-AppDistribution/schemas/manifest.schema.json",
+  "title": "ESP Web Tools Installation Manifest",
+  "description": "Manifest compatible with ESP Web Tools for initial USB flashing of an ESP32-S3 application.",
+  "type": "object",
+  "required": ["name", "version", "builds"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable application name."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$",
+      "description": "Semantic version of the initial USB image."
+    },
+    "new_install_prompt_erase": {
+      "type": "boolean",
+      "description": "Whether ESP Web Tools prompts to erase flash on first install."
+    },
+    "builds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["chipFamily", "parts"],
+        "properties": {
+          "chipFamily": {
+            "type": "string",
+            "enum": ["ESP32", "ESP32-S2", "ESP32-S3", "ESP32-C3", "ESP32-C6", "ESP32-H2"]
+          },
+          "parts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["path", "offset"],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

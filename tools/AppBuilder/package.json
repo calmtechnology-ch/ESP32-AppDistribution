@@ -1,0 +1,17 @@
+{
+  "name": "esp32-appbuilder",
+  "version": "0.1.0",
+  "description": "Build-system-agnostic Node.js CLI to package precompiled ESP32-S3 binaries into USB install.bin, OTA firmware.bin, ESP Web Tools manifest.json, and HTTPS update.json with SHA-256 and partition validation.",
+  "type": "module",
+  "bin": {
+    "esp32-appbuilder": "./bin/appbuilder.mjs"
+  },
+  "scripts": {
+    "help": "node ./bin/appbuilder.mjs --help"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "author": "calmtechnology-ch"
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://calmtechnology-ch.github.io/ESP32-AppDistribution/schemas/update.schema.json",
+  "title": "ESP32-AppDistribution OTA Update Manifest",
+  "description": "Static HTTPS manifest consumed by the ESP32-AppUpdate C++ library to verify and download OTA firmware updates.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "app_id",
+    "app_name",
+    "version",
+    "hardware",
+    "firmware"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "app_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$",
+      "description": "Unique lowercase identifier for the application."
+    },
+    "app_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version (MAJOR.MINOR.PATCH)."
+    },
+    "release_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "release_notes": {
+      "type": "object",
+      "properties": {
+        "fr": { "type": "string" },
+        "en": { "type": "string" }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "required": ["chip", "board", "min_flash_mb", "ota_partition_size"],
+      "properties": {
+        "chip": {
+          "type": "string",
+          "enum": ["ESP32-S3", "ESP32", "ESP32-C3", "ESP32-C6"]
+        },
+        "board": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Target board identifier (e.g. m5stack-cores3)."
+        },
+        "compatible_boards": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "min_flash_mb": {
+          "type": "integer",
+          "minimum": 4
+        },
+        "ota_partition_size": {
+          "type": "integer",
+          "minimum": 1048576
+        }
+      }
+    },
+    "firmware": {
+      "type": "object",
+      "required": ["url", "size", "sha256"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "HTTPS URL (or relative path resolved against update.json URL) to firmware.bin."
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "usb_install": {
+      "type": "object",
+      "properties": {
+        "manifest_url": { "type": "string" },
+        "file": { "type": "string" },
+        "size": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

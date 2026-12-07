@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "app_id": "ch.calmtechnology.appdemo",
+  "app_name": "AppDemo",
+  "version": "0.1.1",
+  "release_date": "2026-12-07T16:07:47.360Z",
+  "release_notes": {
+    "fr": "Mise a jour OTA de demonstration (cercle vert).",
+    "en": "Demonstration OTA update (green circle)."
+  },
+  "hardware": {
+    "chip": "ESP32-S3",
+    "board": "m5stack-cores3",
+    "compatible_boards": [
+      "m5stack-cores3"
+    ],
+    "min_flash_mb": 16,
+    "ota_partition_size": 3145728
+  },
+  "firmware": {
+    "url": "https://calmtechnology-ch.github.io/ESP32-AppDistribution/apps/appdemo/firmware.bin",
+    "size": 1318144,
+    "sha256": "29a345f610427bab0c44ee4dfa07641c716f84f550f8032f191f6171a381fc40"
+  },
+  "usb_install": {
+    "manifest_url": "https://calmtechnology-ch.github.io/ESP32-AppDistribution/apps/appdemo/manifest.json",
+    "file": "install.bin",
+    "size": 1383680,
+    "sha256": "a4629fdac2c49c4aa8a3e29621e71d40106c6570c58613a2f5d4357af811a564"
+  }
+}

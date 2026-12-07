@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESP32-AppDistribution — Installateur Web AppDemo</title>
+  <meta name="description" content="Install AppDemo on M5Stack CoreS3 (ESP32-S3) directly from your browser via USB, then receive Wi-Fi HTTPS OTA updates without installing PlatformIO, Arduino IDE, or Python.">
+  <link rel="stylesheet" href="./installer/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">calmtechnology-ch · ESP32-AppDistribution</div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-fr" type="button" aria-pressed="true">FR</button>
+        <button id="btn-en" type="button" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <header class="card hero">
+      <h1>
+        <span data-lang="fr">AppDemo — Installateur Web ESP32-S3</span>
+        <span data-lang="en">AppDemo — ESP32-S3 Web Installer</span>
+      </h1>
+      <p class="lead" data-lang="fr">
+        Installez l'application de démonstration <strong>AppDemo</strong> sur votre <strong>M5Stack CoreS3</strong> directement depuis le navigateur, sans installer PlatformIO, Arduino IDE, Python ni Node.js. Les mises à jour suivantes se font ensuite en Wi-Fi (HTTPS OTA).
+      </p>
+      <p class="lead" data-lang="en">
+        Install the <strong>AppDemo</strong> demonstration application on your <strong>M5Stack CoreS3</strong> directly from your browser—no PlatformIO, Arduino IDE, Python, or Node.js required. Subsequent updates are delivered wirelessly over Wi-Fi (HTTPS OTA).
+      </p>
+
+      <img class="hero-illustration" src="./assets/appdemo-illustration.svg" alt="AppDemo v0.1.0 Blue to v0.1.1 Green OTA workflow on M5Stack CoreS3">
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label" data-lang="fr">Carte compatible</span>
+          <span class="meta-label" data-lang="en">Compatible board</span>
+          <span class="meta-value" id="meta-board">m5stack-cores3 (ESP32-S3)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label" data-lang="fr">Version USB initiale</span>
+          <span class="meta-label" data-lang="en">Initial USB version</span>
+          <span class="meta-value" id="meta-usb-version">v0.1.0</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label" data-lang="fr">Version OTA publiée</span>
+          <span class="meta-label" data-lang="en">Published OTA version</span>
+          <span class="meta-value" id="meta-ota-version">v0.1.1</span>
+        </div>
+      </div>
+
+      <div class="callout warn" data-lang="fr">
+        <strong>Avertissement :</strong> La première installation par USB peut effacer les données existantes et remplace la table des partitions de votre appareil. Ne débranchez pas le câble USB pendant l'opération.
+      </div>
+      <div class="callout warn" data-lang="en">
+        <strong>Warning:</strong> The first USB installation can erase existing data and replaces the partition table on your device. Do not unplug the USB cable while flashing.
+      </div>
+
+      <div class="install-box">
+        <esp-web-install-button manifest="./apps/appdemo/manifest.json">
+          <button slot="activate" class="btn-primary" type="button">
+            <span data-lang="fr">Installer par USB</span>
+            <span data-lang="en">Install via USB</span>
+          </button>
+          <span slot="unsupported" data-lang="fr">
+            Navigateur non compatible Web Serial. Ouvrez cette page dans <strong>Google Chrome</strong> ou <strong>Microsoft Edge</strong> sur ordinateur.
+          </span>
+          <span slot="unsupported" data-lang="en">
+            Browser does not support Web Serial. Open this page in desktop <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong>.
+          </span>
+          <span slot="not-allowed" data-lang="fr">
+            L'installation Web USB nécessite une connexion sécurisée <strong>HTTPS</strong> (ou <code>localhost</code>).
+          </span>
+          <span slot="not-allowed" data-lang="en">
+            Web USB installation requires a secure <strong>HTTPS</strong> connection (or <code>localhost</code>).
+          </span>
+        </esp-web-install-button>
+
+        <div class="hash-line">
+          <span data-lang="fr">SHA-256 OTA :</span>
+          <span data-lang="en">OTA SHA-256:</span>
+          <span id="meta-sha256">—</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <h2>
+          <span data-lang="fr">Instructions d'installation USB</span>
+          <span data-lang="en">USB Installation Instructions</span>
+        </h2>
+      </div>
+      <ol data-lang="fr">
+        <li>Ouvrez cette page en <strong>HTTPS</strong> avec <strong>Google Chrome</strong> ou <strong>Microsoft Edge</strong> sur ordinateur. Aucun logiciel supplémentaire n'est requis.</li>
+        <li>Branchez le <strong>M5Stack CoreS3</strong> avec un <strong>câble USB-C de données</strong>.</li>
+        <li>Si le port n'apparaît pas automatiquement, passez en mode téléchargement : maintenez le bouton <strong>RESET</strong> (~3 s) jusqu'à l'allumage de la <strong>LED interne verte</strong>, puis relâchez.</li>
+        <li>Cliquez sur <strong>Installer par USB</strong>, sélectionnez le port série du CoreS3 et confirmez le flashage.</li>
+        <li>Une fois l'installation terminée, appuyez brièvement sur <strong>RESET</strong> si l'écran ne redémarre pas immédiatement. L'écran affiche <strong>AppDemo v0.1.0</strong> avec un <strong>cercle bleu</strong>.</li>
+      </ol>
+      <ol data-lang="en">
+        <li>Open this page over <strong>HTTPS</strong> in desktop <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong>. No extra software is needed.</li>
+        <li>Connect your <strong>M5Stack CoreS3</strong> using a <strong>USB-C data cable</strong>.</li>
+        <li>If the serial port does not appear automatically, enter download mode: hold the bottom <strong>RESET</strong> button (~3 s) until the internal <strong>green LED</strong> turns on, then release.</li>
+        <li>Click <strong>Install via USB</strong>, select the CoreS3 serial port, and confirm flashing.</li>
+        <li>After flashing finishes, briefly press <strong>RESET</strong> if the screen does not reboot automatically. The screen displays <strong>AppDemo v0.1.0</strong> with a <strong>blue circle</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <h2>
+          <span data-lang="fr">Configuration Wi-Fi et mise à jour OTA</span>
+          <span data-lang="en">Wi-Fi Setup and OTA Update</span>
+        </h2>
+      </div>
+      <ol data-lang="fr">
+        <li>Sur le CoreS3, touchez <strong>Config Wi-Fi</strong>. Connectez votre téléphone ou ordinateur au réseau <code>AppDemo-Setup</code> avec le mot de passe affiché à l'écran, puis ouvrez <code>http://192.168.4.1</code> pour enregistrer votre Wi-Fi 2.4 GHz.</li>
+        <li>Une fois connecté (pastille <strong>Wi-Fi: OK</strong> et adresse IP affichée), touchez <strong>Mise à jour</strong>.</li>
+        <li>Lorsqu'une nouvelle version (<code>v0.1.1</code>) est détectée, confirmez explicitement en touchant <strong>Installer</strong>.</li>
+        <li>Le CoreS3 télécharge le firmware en HTTPS (validation TLS + contrôle SHA-256 avant activation), redémarre automatiquement et affiche <strong>AppDemo v0.1.1</strong> avec un <strong>cercle vert</strong>, tout en conservant votre configuration Wi-Fi.</li>
+      </ol>
+      <ol data-lang="en">
+        <li>On the CoreS3, tap <strong>Config Wi-Fi</strong>. Connect your phone or computer to the <code>AppDemo-Setup</code> Wi-Fi network using the password shown on screen, then open <code>http://192.168.4.1</code> to save your 2.4 GHz Wi-Fi credentials.</li>
+        <li>Once connected (<strong>Wi-Fi: OK</strong> badge and IP address shown), tap <strong>Mise a jour</strong>.</li>
+        <li>When a newer version (<code>v0.1.1</code>) is detected, explicitly confirm by tapping <strong>Installer</strong>.</li>
+        <li>The CoreS3 streams the firmware over HTTPS (TLS certificate verification + SHA-256 check before activation), reboots automatically, and displays <strong>AppDemo v0.1.1</strong> with a <strong>green circle</strong> while keeping your Wi-Fi settings.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">!</span>
+        <h2>
+          <span data-lang="fr">Instructions de récupération USB</span>
+          <span data-lang="en">USB Recovery Instructions</span>
+        </h2>
+      </div>
+      <p data-lang="fr">
+        En cas d'interruption d'alimentation pendant un flashage ou si l'appareil ne démarre plus normalement :
+      </p>
+      <p data-lang="en">
+        If power is interrupted during flashing or the device fails to boot normally:
+      </p>
+      <details open>
+        <summary>
+          <span data-lang="fr">Procédure de récupération CoreS3 (mode téléchargement matériel)</span>
+          <span data-lang="en">CoreS3 Recovery Procedure (Hardware Download Mode)</span>
+        </summary>
+        <ol data-lang="fr">
+          <li>Branchez le CoreS3 en USB-C directement sur votre ordinateur (évitez les hubs USB passifs).</li>
+          <li>Maintenez le bouton physique <strong>RESET</strong> (sous le boîtier) pendant environ <strong>3 secondes</strong> jusqu'à ce que la <strong>LED interne verte</strong> s'allume.</li>
+          <li>Relâchez le bouton : le CoreS3 est en mode bootloader USB ROM.</li>
+          <li>Cliquez sur <strong>Installer par USB</strong> ci-dessus pour réinstaller proprement <code>install.bin</code> à l'adresse <code>0x0</code>.</li>
+          <li>Après le flash, appuyez brièvement sur <strong>RESET</strong>.</li>
+        </ol>
+        <ol data-lang="en">
+          <li>Connect the CoreS3 directly to your computer via a USB-C data cable (avoid unpowered USB hubs).</li>
+          <li>Hold the physical <strong>RESET</strong> button (bottom of the enclosure) for about <strong>3 seconds</strong> until the internal <strong>green LED</strong> turns on.</li>
+          <li>Release the button: the CoreS3 is now in USB ROM download mode.</li>
+          <li>Click <strong>Install via USB</strong> above to cleanly re-flash <code>install.bin</code> at offset <code>0x0</code>.</li>
+          <li>After flashing completes, press <strong>RESET</strong> briefly.</li>
+        </ol>
+      </details>
+      <div class="callout info" data-lang="fr">
+        <strong>Note v0.1.0 :</strong> Le rollback automatique au démarrage n'est pas activé dans cette version de démonstration. Ne coupez pas l'alimentation durant l'écriture OTA.
+      </div>
+      <div class="callout info" data-lang="en">
+        <strong>v0.1.0 Note:</strong> Automatic boot rollback is not enabled in this PoC version. Do not cut power during OTA flashing.
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <span data-lang="fr">Licence MIT · Propulsé par <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener noreferrer">ESP Web Tools</a> (Apache-2.0)</span>
+        <span data-lang="en">MIT License · Powered by <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener noreferrer">ESP Web Tools</a> (Apache-2.0)</span>
+      </div>
+      <div>
+        <a href="https://github.com/calmtechnology-ch/ESP32-AppDistribution" target="_blank" rel="noopener noreferrer">GitHub · calmtechnology-ch/ESP32-AppDistribution</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
+  <script src="./installer/installer.js"></script>
+</body>
+</html>

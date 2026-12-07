@@ -1,0 +1,23 @@
+{
+  "name": "ESP32-AppUpdate",
+  "version": "0.1.0",
+  "description": "UI-independent HTTPS OTA update library for ESP32-S3 applications with TLS verification, SHA-256 validation before activation, and memory/timing diagnostics.",
+  "keywords": "esp32, esp32-s3, ota, https, update, sha256, distribution",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/calmtechnology-ch/ESP32-AppDistribution.git"
+  },
+  "authors": [
+    {
+      "name": "calmtechnology-ch",
+      "maintainer": true
+    }
+  ],
+  "license": "MIT",
+  "frameworks": ["arduino"],
+  "platforms": ["espressif32"],
+  "dependencies": {
+    "bblanchon/ArduinoJson": "7.2.1"
+  },
+  "headers": "AppUpdate.h"
+}
